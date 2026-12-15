@@ -278,6 +278,15 @@ EventCode=4625
 
 This search returns failed Windows authentication attempts collected from the Security Event Log.
 
+### Successful Login Detection
+
+```spl
+source="WinEventLog:Security"
+EventCode=4624
+```
+
+This search returns successful Windows authentication events for comparison with failed logons.
+
 ---
 
 ## Investigation Process
@@ -329,21 +338,21 @@ The generated events simulated failed login activity that security teams commonl
 
 ## Screenshots
 
-### Failed Login Detection
+### Successful Authentication Comparison
 
-Shows Event ID 4625 events successfully indexed into Splunk.
+Shows Event ID 4624 successful authentication events indexed into Splunk for comparison with failed logons.
 
-![Failed Login Detection](screenshots/failed-login-detection.png)
+![Successful Authentication Comparison](screenshots/failed-login-detection.png)
 
 ### Event Details Investigation
 
-Expanded Event ID 4625 event showing authentication details and failure information.
+Expanded Event ID 4624 event showing successful authentication details.
 
 ![Event Details](screenshots/event-details.png)
 
 ### Security Event Analysis
 
-Review of failed authentication activity within Splunk Enterprise.
+Comparison of successful and failed authentication activity: 6,472 successful logons (4624) and 16 failed logons (4625).
 
 ![Security Analysis](screenshots/security-analysis.png)
 
